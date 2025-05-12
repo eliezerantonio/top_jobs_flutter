@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:top_jobs_flutter/features/shared/components/components.dart';
+import 'package:top_jobs_flutter/features/shared/helpers/helpers.dart';
 
 class SignupScreen extends StatelessWidget {
   const SignupScreen({super.key});
@@ -12,7 +13,7 @@ class SignupScreen extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(20.0),
           child: Column(
-            spacing: 20,
+            spacing: 26,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomText("te.", fontSize: 90),
@@ -36,7 +37,7 @@ class SignupScreen extends StatelessWidget {
                 label: "Confirm Password",
                 prefixIcon: Icon(Icons.security_rounded),
               ),
-
+              2.height,
               FilledButton(onPressed: () {}, child: CustomText("Sign up")),
             ],
           ),

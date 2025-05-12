@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:top_jobs_flutter/features/shared/helpers/helpers.dart';
+
 
 import '../../../../shared/components/components.dart';
 
@@ -22,9 +24,11 @@ class IntroScreen extends StatelessWidget {
                 label: CustomText("Create an account"),
                 icon: Icon(Icons.add_circle_outline_outlined),
               ),
-              SizedBox(height: 30),
+              30.height,
               TextButton(onPressed: () {}, child: CustomText("Sign in")),
-              SizedBox(height: 30),
+           
+              30.height
+
             ],
           ),
         ),
