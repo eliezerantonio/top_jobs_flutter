@@ -18,9 +18,35 @@ class HttpClientImpl implements HttpClient {
     } on DioException catch (e) {
       final statusCode = e.response?.statusCode;
       final serverMessage = e.response?.data["message"];
-      return Left(Failure(message: serverMessage, code: statusCode));
+
+      final errorMessage = _mapDioErrorToMessage(e, serverMessage);
+
+      return Left(Failure(message: errorMessage, code: statusCode));
     } catch (e) {
-      return Left(Failure(message: "Unexpect error"));
+      return Left(Failure(message: "Unexpected error"));
     }
+  }
+}
+
+String _mapDioErrorToMessage(DioException e, String? serverMessage) {
+  if (serverMessage?.isNotEmpty == true) return serverMessage!;
+
+  final statusCode = e.response?.statusCode;
+
+  switch (e.type) {
+    case DioException.connectionTimeout:
+    case DioException.sendTimeout:
+    case DioException.receiveTimeout:
+      return "Request timeout";
+    case DioException.badResponse:
+      return switch (statusCode) {
+        401 => "Unauthorized, Please check your credentials",
+        403 => "Access forbidden.",
+        500 => "Internal server error.",
+        _ => "Server error: $statusCode",
+      };
+    case DioExceptionType.unknown:
+    default:
+      return "Unknown or network error";
   }
 }
