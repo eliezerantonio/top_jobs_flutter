@@ -22,7 +22,10 @@ void main() async {
   final usecase = LoginUsecase(repository);
 
   final result = await usecase(
-    AuthenticationParam(email: "email", secret: "secret"),
+    AuthenticationParam(
+      email: "eliezer.user@gmail.com",
+      secret: "eliezerF1r23",
+    ),
   );
 
   result.fold(
