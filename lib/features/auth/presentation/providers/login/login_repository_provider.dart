@@ -4,7 +4,7 @@ import 'package:top_jobs_flutter/features/auth/data/datasources/login_datasource
 import 'package:top_jobs_flutter/features/auth/data/repositories/login_repository_impl.dart';
 import 'package:top_jobs_flutter/features/auth/presentation/providers/http_client_provider.dart';
 
-import '../../domain/repositories/repositories.dart';
+import '../../../domain/repositories/repositories.dart';
 
 part 'login_repository_provider.g.dart';
 

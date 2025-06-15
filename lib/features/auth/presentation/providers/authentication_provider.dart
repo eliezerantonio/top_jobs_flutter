@@ -4,7 +4,9 @@ import 'package:top_jobs_flutter/configs/configs.dart';
 import 'package:top_jobs_flutter/core/failure.dart';
 import 'package:top_jobs_flutter/features/auth/domain/entities/entities.dart';
 import 'package:top_jobs_flutter/features/auth/domain/usecases/login_usecase.dart';
-import 'package:top_jobs_flutter/features/auth/presentation/providers/login_repository_provider.dart';
+import 'package:top_jobs_flutter/features/auth/domain/usecases/usecases.dart';
+import 'package:top_jobs_flutter/features/auth/presentation/providers/login/login_repository_provider.dart';
+import 'package:top_jobs_flutter/features/auth/presentation/providers/register/register_repository_provider.dart';
 import 'package:top_jobs_flutter/features/auth/presentation/ui/helpers/helpers.dart';
 
 import '../../domain/helpers/helpers.dart';
@@ -51,6 +53,24 @@ class Authentication extends _$Authentication {
     final loginUsecase = LoginUsecase(ref.read(loginRepositoryProvider));
 
     final result = await loginUsecase(params);
+
+    result.fold(
+      (failure) =>
+          MessagesService.showCustomSnackBar(failure.message, error: true),
+      (user) => ref.read(appRouterProvider).go(homeScreen),
+    );
+
+    state = AsyncData(state.value!.copyWith(isLoading: false));
+  }
+
+  Future<void> register(RegisterParams params) async {
+    state = AsyncData(state.value!.copyWith(isLoading: true));
+
+    final registerUsecase = RegisterUsecase(
+      ref.read(registerRepositoryProvider),
+    );
+
+    final result = await registerUsecase(params);
 
     result.fold(
       (failure) =>
