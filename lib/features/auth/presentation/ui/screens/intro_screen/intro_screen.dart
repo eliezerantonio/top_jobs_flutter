@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:top_jobs_flutter/features/shared/helpers/helpers.dart';
 
-
-import '../../../../shared/components/components.dart';
+import '../../../../../../configs/configs.dart';
+import '../../../../../shared/components/components.dart';
 
 class IntroScreen extends StatelessWidget {
   const IntroScreen({super.key});
@@ -25,10 +26,13 @@ class IntroScreen extends StatelessWidget {
                 icon: Icon(Icons.add_circle_outline_outlined),
               ),
               30.height,
-              TextButton(onPressed: () {}, child: CustomText("Sign in")),
-           
-              30.height
+              TextButton(
+                onPressed: () => {context.push(signinScreen)},
 
+                child: CustomText("Sign in"),
+              ),
+
+              30.height,
             ],
           ),
         ),

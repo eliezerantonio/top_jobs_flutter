@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:top_jobs_flutter/configs/configs.dart';
 
-import '../../../../shared/components/components.dart';
+import '../../../../../shared/components/components.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

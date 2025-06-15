@@ -1,6 +1,6 @@
 class AuthenticationParam {
-  final String email;
-  final String secret;
+  String email;
+  String secret;
 
   AuthenticationParam({required this.email, required this.secret});
 }
