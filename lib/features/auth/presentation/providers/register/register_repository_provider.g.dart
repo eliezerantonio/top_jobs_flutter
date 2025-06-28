@@ -7,7 +7,7 @@ part of 'register_repository_provider.dart';
 // **************************************************************************
 
 String _$registerRepositoryHash() =>
-    r'40d82a71c82783b1acb21bfadf0bcbd9f0e4350c';
+    r'477215fc86af12da76fed8a211956db2cd95dde0';
 
 /// See also [registerRepository].
 @ProviderFor(registerRepository)

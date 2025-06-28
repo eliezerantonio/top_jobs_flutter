@@ -80,10 +80,8 @@ class _SignupScreenState extends ConsumerState<SignupScreen> {
                 FilledButton(
                   onPressed: () {
                     if (!_formKey.currentState!.validate()) return;
-                    _formKey.currentState!.save();
-
-                    ref
-                        .read(authenticationProvider.notifier)
+        
+                    ref.read(authenticationProvider.notifier)
                         .register(registerParams);
                   },
                   child:

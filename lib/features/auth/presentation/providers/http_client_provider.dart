@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:top_jobs_flutter/core/core.dart';
-import 'package:top_jobs_flutter/features/shared/infrastruture/http_client_impl.dart';
+import 'package:top_jobs_flutter/features/shared/infrastructure/http_client_impl.dart';
 
 import '../../../../configs/constants/env/envs.dart';
 

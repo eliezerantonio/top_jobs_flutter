@@ -1,6 +1,7 @@
 import 'package:dartz/dartz.dart';
 import 'package:top_jobs_flutter/features/auth/domain/datasources/register_datasource.dart';
 import 'package:top_jobs_flutter/features/auth/infrastructure/mappers/mappers.dart';
+import 'package:top_jobs_flutter/features/shared/infrastructure/cache/secure_storage_adapter.dart';
 
 import '../../../../core/core.dart';
 import '../../domain/datasources/datasources.dart';
@@ -10,18 +11,24 @@ import '../../infrastructure/user_response/user_response_api.dart';
 
 class RegisterDatasourceImpl implements RegisterDatasource {
   final HttpClient _httpClient;
+  final SecureStorageAdapter _secureStorageAdapter;
 
-  RegisterDatasourceImpl(this._httpClient);
+  RegisterDatasourceImpl({
+    required HttpClient httpClient,
+    required SecureStorageAdapter secureStorageAdapter,
+  }) : _httpClient = httpClient,
+       _secureStorageAdapter = secureStorageAdapter;
 
   @override
   Future<Either<Failure, UserEntity>> register(RegisterParams params) {
     return _httpClient.post(
       url: "/auth/register",
       data: RemoteRegisterParams.fromDomain(params).toJson(),
-      fromJson:
-          (json) => UserMapper.userModelToEntity(
-            UserResponseApi.fromJson(json).data.user,
-          ),
+      fromJson: (json) async {
+        final result = UserResponseApi.fromJson(json).data;
+        await _secureStorageAdapter.save(key: "token", value: result.token);
+        return UserMapper.userModelToEntity(result.user);
+      },
     );
   }
 }
