@@ -3,13 +3,14 @@ import 'package:top_jobs_flutter/configs/configs.dart';
 
 import 'package:top_jobs_flutter/core/failure.dart';
 import 'package:top_jobs_flutter/features/auth/domain/entities/entities.dart';
-import 'package:top_jobs_flutter/features/auth/domain/usecases/login_usecase.dart';
 import 'package:top_jobs_flutter/features/auth/domain/usecases/usecases.dart';
+import 'package:top_jobs_flutter/features/auth/domain/usecases/verify_status_usecase.dart';
 import 'package:top_jobs_flutter/features/auth/presentation/providers/login/login_repository_provider.dart';
 import 'package:top_jobs_flutter/features/auth/presentation/providers/register/register_repository_provider.dart';
 import 'package:top_jobs_flutter/features/auth/presentation/ui/helpers/helpers.dart';
 
 import '../../domain/helpers/helpers.dart';
+import 'auth_status/verify_status_repository.dart';
 
 part 'authentication_provider.g.dart';
 
@@ -55,12 +56,15 @@ class Authentication extends _$Authentication {
     final result = await loginUsecase(params);
 
     result.fold(
-      (failure) =>
-          MessagesService.showCustomSnackBar(failure.message, error: true),
-      (user) => ref.read(appRouterProvider).go(homeScreen),
+      (failure) {
+        MessagesService.showCustomSnackBar(failure.message, error: true);
+        _setAuthStatusWhenError(failure);
+      },
+      (user) {
+        _setAuthStatusWhenSuccess(user);
+        ref.read(appRouterProvider).go(homeScreen);
+      },
     );
-
-    state = AsyncData(state.value!.copyWith(isLoading: false));
   }
 
   Future<void> register(RegisterParams params) async {
@@ -73,11 +77,61 @@ class Authentication extends _$Authentication {
     final result = await registerUsecase(params);
 
     result.fold(
-      (failure) =>
-          MessagesService.showCustomSnackBar(failure.message, error: true),
-      (user) => ref.read(appRouterProvider).go(homeScreen),
+      (failure) {
+        MessagesService.showCustomSnackBar(failure.message, error: true);
+
+        _setAuthStatusWhenError(failure);
+      },
+      (user) {
+        _setAuthStatusWhenSuccess(user);
+        ref.read(appRouterProvider).go(homeScreen);
+      },
+    );
+  }
+
+  Future<void> verifyStatus() async {
+    state = AsyncData(
+      state.value!.copyWith(isLoading: true, authStatus: AuthStatus.checking),
+    );
+    final verifyStatusUsecase = VerifyStatusUsecase(
+      ref.read(verifyStatusRepositoryProvider),
     );
 
-    state = AsyncData(state.value!.copyWith(isLoading: false));
+    final result = await verifyStatusUsecase();
+
+    result.fold(
+      (failure) {
+        _setAuthStatusWhenError(failure);
+
+        ref.read(appRouterProvider).go(introScreen);
+      },
+      (user) {
+        _setAuthStatusWhenSuccess(user);
+
+        ref.read(appRouterProvider).go(homeScreen);
+      },
+    );
+  }
+
+  void _setAuthStatusWhenSuccess(UserEntity user) {
+    state = AsyncData(
+      state.value!.copyWith(
+        isLoading: false,
+        authStatus: AuthStatus.authenticated,
+        userEntity: user,
+        failure: null,
+      ),
+    );
+  }
+
+  void _setAuthStatusWhenError(Failure? failure) {
+    state = AsyncData(
+      state.value!.copyWith(
+        isLoading: false,
+        authStatus: AuthStatus.notAuthenticated,
+        userEntity: null,
+        failure: failure,
+      ),
+    );
   }
 }

@@ -1,4 +1,3 @@
-import 'dart:developer';
 
 String? emailValidator(String? email) {
   if (email!.isEmpty) return "E-mail cannot be empty";

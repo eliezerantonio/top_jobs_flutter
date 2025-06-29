@@ -1,24 +1,24 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
-import 'package:go_router/go_router.dart';
-import 'package:top_jobs_flutter/configs/configs.dart';
+import 'package:top_jobs_flutter/features/auth/presentation/providers/authentication_provider.dart';
 
 import '../../../../../shared/components/components.dart';
 
-class SplashScreen extends StatefulWidget {
+class SplashScreen extends ConsumerStatefulWidget {
   const SplashScreen({super.key});
 
   @override
-  State<SplashScreen> createState() => _SplashScreenState();
+  ConsumerState<SplashScreen> createState() => _SplashScreenState();
 }
 
-class _SplashScreenState extends State<SplashScreen> {
+class _SplashScreenState extends ConsumerState<SplashScreen> {
   @override
   void initState() {
     super.initState();
 
     Future.delayed(Duration(milliseconds: 1000), () {
       if (mounted) {
-        context.push(introScreen);
+        ref.read(authenticationProvider.notifier).verifyStatus();
       }
     });
   }
