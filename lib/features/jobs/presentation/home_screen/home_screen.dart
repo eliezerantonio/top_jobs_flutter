@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
-import 'package:top_jobs_flutter/features/jobs/domain/entities/advertisement_job_entity.dart';
+import 'package:top_jobs_flutter/features/jobs/presentation/home_screen/components/error_widget.dart';
 import 'package:top_jobs_flutter/features/jobs/presentation/providers/advertisement_provider.dart';
-import 'package:top_jobs_flutter/features/shared/components/custom_text.dart';
 import 'package:top_jobs_flutter/features/shared/helpers/extensions/date_time_extension.dart';
+import '../../../shared/components/components.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -72,31 +72,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 );
               },
             ),
-        error: (error, stackTrace) => Text("$error"),
+        error: (error, stackTrace) => CustomErrorWidget(error: "$error"),
         loading: () => CircularProgressIndicator.adaptive(),
       ),
-    );
-  }
-}
-
-class CustomTextWithBackground extends StatelessWidget {
-  const CustomTextWithBackground(this.description, {super.key});
-
-  final String description;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      alignment: Alignment.center,
-      margin: EdgeInsets.all(10),
-      padding: EdgeInsets.all(6),
-
-      decoration: BoxDecoration(
-        color: Color(0xff2d2f32),
-
-        borderRadius: BorderRadius.circular(8),
-      ),
-      child: CustomText(description),
     );
   }
 }
