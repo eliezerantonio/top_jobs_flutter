@@ -3,7 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:top_jobs_flutter/features/shared/components/custom_text.dart';
 import 'package:top_jobs_flutter/features/shared/helpers/helpers.dart';
 
-import '../../providers/advertisement_provider.dart'
+import '../../../providers/advertisement_provider.dart'
     show advertisementJobProvider;
 
 class CustomErrorWidget extends ConsumerWidget {

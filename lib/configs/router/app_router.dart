@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-import 'package:top_jobs_flutter/features/jobs/presentation/home_screen/home_screen.dart';
+import 'package:top_jobs_flutter/features/jobs/presentation/screens/home_screen/home_screen.dart';
 import 'package:top_jobs_flutter/features/auth/presentation/ui/screens/screens.dart';
 
 part 'app_router.g.dart';

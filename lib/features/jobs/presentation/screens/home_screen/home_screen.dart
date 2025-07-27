@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
-import 'package:top_jobs_flutter/features/jobs/presentation/home_screen/components/error_widget.dart';
+import 'package:top_jobs_flutter/features/jobs/presentation/screens/home_screen/components/error_widget.dart';
 import 'package:top_jobs_flutter/features/jobs/presentation/providers/advertisement_provider.dart';
 import 'package:top_jobs_flutter/features/shared/helpers/extensions/date_time_extension.dart';
-import '../../../shared/components/components.dart';
+import '../../../../shared/components/components.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
