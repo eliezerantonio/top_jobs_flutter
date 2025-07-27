@@ -26,6 +26,7 @@ class AdvertisementJob extends _$AdvertisementJob {
         log(failure.message);
       },
       (entities) {
+        state = AsyncData(entities);
         log(entities.toString());
       },
     );
