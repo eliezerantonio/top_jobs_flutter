@@ -1,5 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
+import 'package:top_jobs_flutter/configs/configs.dart';
 import 'package:top_jobs_flutter/features/jobs/presentation/screens/home_screen/components/error_widget.dart';
 import 'package:top_jobs_flutter/features/jobs/presentation/providers/advertisement_provider.dart';
 import 'package:top_jobs_flutter/features/shared/helpers/extensions/date_time_extension.dart';
@@ -32,41 +33,57 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               itemCount: data.length,
               itemBuilder: (context, index) {
                 final entity = data[index];
-                return Padding(
-                  padding: const EdgeInsets.all(14),
-                  child: Card(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        ListTile(
-                          leading: CircleAvatar(
-                            backgroundColor: Colors.blueGrey[900],
-                            child: CustomText(entity.jobTitle.characters.first),
-                          ),
-                          title: CustomText(
-                            entity.jobTitle,
-                            fontSize: 19,
-                            fontWeight: FontWeight.bold,
-                          ),
-                          subtitle: CustomText(entity.companyName),
-                        ),
-
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            CustomTextWithBackground(entity.level),
-                            CustomTextWithBackground(entity.location),
-                            CustomTextWithBackground(
-                              "${entity.currency} ${entity.salaryRange.toStringAsFixed(2)}/m",
+                return GestureDetector(
+                  onTap:
+                      () => ref
+                          .read(appRouterProvider)
+                          .push("$homeScreen/$detailsScreen", extra: entity),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Card(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          ListTile(
+                            leading: CircleAvatar(
+                              backgroundColor: Colors.blueGrey[900],
+                              child: CustomText(
+                                entity.jobTitle.characters.first,
+                              ),
                             ),
-                          ],
-                        ),
+                            title: CustomText(
+                              entity.jobTitle,
+                              fontSize: 19,
+                              fontWeight: FontWeight.bold,
+                            ),
+                            subtitle: CustomText(entity.companyName),
+                          ),
 
-                        ListTile(
-                          leading: Icon(Icons.access_time, color: Colors.white),
-                          title: CustomText(DateTime.now().format()),
-                        ),
-                      ],
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              CustomTextWithBackground(
+                                description: entity.level,
+                              ),
+                              CustomTextWithBackground(
+                                description: entity.location,
+                              ),
+                              CustomTextWithBackground(
+                                description:
+                                    "${entity.currency} ${entity.salaryRange.toStringAsFixed(2)}/m",
+                              ),
+                            ],
+                          ),
+
+                          ListTile(
+                            leading: Icon(
+                              Icons.access_time,
+                              color: Colors.white,
+                            ),
+                            title: CustomText(DateTime.now().format()),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 );

@@ -2,10 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:top_jobs_flutter/features/shared/components/custom_text.dart';
 
 class CustomTextWithBackground extends StatelessWidget {
-  const CustomTextWithBackground(this.description, {super.key});
+  const CustomTextWithBackground({
+    required this.description,
+    this.color,
+    super.key,
+  });
 
   final String description;
-
+  final Color? color;
   @override
   Widget build(BuildContext context) {
     return Container(
@@ -14,7 +18,7 @@ class CustomTextWithBackground extends StatelessWidget {
       padding: EdgeInsets.all(6),
 
       decoration: BoxDecoration(
-        color: Color(0xff2d2f32),
+        color: color ?? Color(0xff2d2f32),
 
         borderRadius: BorderRadius.circular(8),
       ),
