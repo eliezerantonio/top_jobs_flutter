@@ -5,7 +5,6 @@ import 'package:top_jobs_flutter/features/auth/presentation/providers/http_clien
 import 'package:top_jobs_flutter/features/jobs/datasource/get_advertisement_jobs_datasource_impl.dart';
 import 'package:top_jobs_flutter/features/jobs/datasource/get_advertisement_jobs_repository_impl.dart';
 import 'package:top_jobs_flutter/features/jobs/domain/repositories/get_advertisement_jobs_repository.dart';
-
 part 'advertisiment_repository_provider.g.dart';
 
 @riverpod

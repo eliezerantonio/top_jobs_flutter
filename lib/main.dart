@@ -2,11 +2,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:top_jobs_flutter/configs/configs.dart';
-
 import 'features/auth/presentation/ui/helpers/helpers.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  
   runApp(ProviderScope(child: const MyApp()));
 
   await Environment.initEnvironment();

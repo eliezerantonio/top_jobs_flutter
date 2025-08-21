@@ -6,7 +6,7 @@ part of 'advertisement_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$advertisementJobHash() => r'33abd5c688c7b89b3a4ae6373b7a1e77dc87b024';
+String _$advertisementJobHash() => r'9fa8700a456b07da641ffe3a15dee5b1813db726';
 
 /// See also [AdvertisementJob].
 @ProviderFor(AdvertisementJob)

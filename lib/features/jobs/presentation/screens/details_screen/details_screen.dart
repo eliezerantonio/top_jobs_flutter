@@ -1,15 +1,17 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter/material.dart';
 import 'package:top_jobs_flutter/features/jobs/domain/entities/advertisement_job_entity.dart';
+import 'package:top_jobs_flutter/features/jobs/presentation/providers/launcher_context_provider.dart';
 import 'package:top_jobs_flutter/features/shared/components/components.dart';
 import 'package:top_jobs_flutter/features/shared/helpers/extensions/date_time_extension.dart';
 
-class DetailsScreen extends StatelessWidget {
+class DetailsScreen extends ConsumerWidget {
   const DetailsScreen(this.jobEntity, {super.key});
 
   final AdvertisementJobEntity jobEntity;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Color(0xff1f2021),
@@ -39,7 +41,9 @@ class DetailsScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: FilledButton.icon(
-              onPressed: () {},
+              onPressed: () {
+                ref.read(launcherContextPProvider.notifier).launch("example@gmail.com");
+              },
               label: CustomText("Aplicar"),
 
               icon: Icon(Icons.arrow_upward_outlined, size: 25),
