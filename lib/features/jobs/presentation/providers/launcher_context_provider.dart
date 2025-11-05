@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:top_jobs_flutter/core/launch/strategies/strategies.dart';
 import 'package:top_jobs_flutter/core/launch/url_launcher_impl.dart';
@@ -18,5 +20,16 @@ class LauncherContextP extends _$LauncherContextP {
 
   Future<void> launch(String value) async {
     await _context.launch(value);
+  }
+
+  void configureStrategy(String contactType) {
+    final strategies = {
+      "link": UrlLauncherStrategy(UrlLauncherImpl()),
+      "phone": PhoneLauncherStrategy(UrlLauncherImpl()),
+      "email": EmailLauncherStrategy(UrlLauncherImpl()),
+    };
+
+    final strategy = strategies[contactType];
+    setStrategy(strategy!);
   }
 }

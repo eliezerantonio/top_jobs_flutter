@@ -5,6 +5,9 @@ import 'package:top_jobs_flutter/features/jobs/presentation/providers/launcher_c
 import 'package:top_jobs_flutter/features/shared/components/components.dart';
 import 'package:top_jobs_flutter/features/shared/helpers/extensions/date_time_extension.dart';
 
+import '../../../../../core/launch/strategies/strategies.dart';
+import '../../../../../core/launch/url_launcher_impl.dart';
+
 class DetailsScreen extends ConsumerWidget {
   const DetailsScreen(this.jobEntity, {super.key});
 
@@ -42,7 +45,13 @@ class DetailsScreen extends ConsumerWidget {
             padding: const EdgeInsets.all(8.0),
             child: FilledButton.icon(
               onPressed: () {
-                ref.read(launcherContextPProvider.notifier).launch("example@gmail.com");
+                ref
+                    .read(launcherContextPProvider.notifier)
+                    .configureStrategy(jobEntity.contactType);
+
+                ref
+                    .read(launcherContextPProvider.notifier)
+                    .launch(jobEntity.contact);
               },
               label: CustomText("Aplicar"),
 
