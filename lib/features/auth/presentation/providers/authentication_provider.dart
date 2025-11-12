@@ -108,7 +108,7 @@ class Authentication extends _$Authentication {
       (user) {
         _setAuthStatusWhenSuccess(user);
 
-        ref.read(appRouterProvider).go(homeScreen);
+        ref.read(appRouterProvider).go(homeNav);
       },
     );
   }
