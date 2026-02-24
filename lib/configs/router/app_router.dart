@@ -29,9 +29,6 @@ GoRouter appRouter(Ref ref) {
         path: homeNav,
         builder: (context, state) => CustomBottomNavigationBar(),
       ),
-   
-
-
       GoRoute(
         path: homeScreen,
         builder: (context, state) => HomeScreen(),

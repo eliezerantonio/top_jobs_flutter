@@ -16,7 +16,10 @@ class SigninScreen extends ConsumerStatefulWidget {
 class _SigninScreenState extends ConsumerState<SigninScreen> {
   final _formKey = GlobalKey<FormState>();
 
-  final loginParams = AuthenticationParam(email: "", secret: "");
+  final loginParams = AuthenticationParam(
+    email: "eliezer.user@gmail.com",
+    secret: "eliezerF123",
+  );
   @override
   Widget build(BuildContext context) {
     return Scaffold(
